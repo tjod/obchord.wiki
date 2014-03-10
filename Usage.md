@@ -20,7 +20,7 @@ obchord=> With test As ( Select 'O=CCc1ccccc1C'::Text As smiles )
 ```
 A complete list of [ob.* functions](Functions) is available.
 
-###Create fingerprint columns in your structure tables
+###Create smiles fingerprint columns in your structure tables
 A specific column is required in any table that is intended for use with obchord.  This is
 simply a column of the [text](http://www.postgresql.org/docs/9.2/static/datatype-character.html) type
 and will be named smiles in these examples.  It must contain a valid [SMILES](http://www.daylight.com/smiles/)
