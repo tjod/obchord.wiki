@@ -35,7 +35,7 @@ Select ob.smiles_to_molfile('BrCOCc1ccc(F)cc1');
  molfile_property         | SETOF text              | molfil text, fname text                            | return all values of named property from input molfile containing name/value pairs
  molfile_property         | text                    | molfil text, fname text, itag integer              | return one value of named property from input molfile containing name/value pairs
  molfile_to_smiles        | text                    | molfil text                                        | return smiles from input ""molfile"""
- obmol_to_smiles          | text                    | obmol bytea                                        |
+ obmol_to_smiles          | text                    | obmol bytea                                        | **experimental**
  output_extensions        | SETOF text              |                                                    | return valid output format extensions
  output_formats           | SETOF text              |                                                    | return valid output format extensions and descriptions
  release                  | text                    |                                                    | return release version
@@ -45,7 +45,7 @@ Select ob.smiles_to_molfile('BrCOCc1ccc(F)cc1');
  smiles_to_bond_set       | SETOF integer[]         | smi text                                           | return set of bonds (atom,atom,bond order) of input smiles
  smiles_to_bonds          | integer[]               | smi text                                           | return array of bonds (atom,atom,bond order) of input smiles
  smiles_to_molfile        | text                    | smi text                                           | return ""molfile"" converted from input smiles"
- smiles_to_obmol          | bytea                   | smi text                                           |
+ smiles_to_obmol          | bytea                   | smi text                                           | **experimental**
  smiles_to_symbols        | text[]                  | smi text                                           | return array of atomic symbols of input smiles
  substructure             | text                    | smi text, atomlists integer[]                      | return smiles or smarts containing only atoms in input list
  substructure1            | text                    | smi text, atoms integer[]                          |
