@@ -24,7 +24,7 @@ will create a database called obchord and install the ob.* SQL functions there.
 If the following works, success!
 ```
 $ psql obchord
-rdchord=# select ob.cansmiles('c1ccccc1C(=O)NC');
+obchord=# select ob.cansmiles('c1ccccc1C(=O)NC');
     cansmiles    
 -----------------
  CNC(=O)c1ccccc1
