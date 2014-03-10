@@ -27,22 +27,26 @@ and will be named smiles in these examples.  It must contain a valid [SMILES](ht
 string.
 Fingerprint columns use the [varbit](http://www.postgresql.org/docs/9.2/static/datatype-bit.html) data type
 are will be named fp in these examples.
-The rob.molfile_to_smiles functions can be used to populate smiles columns, or you may
+The ob.molfile_to_smiles functions can be used to populate smiles columns, or you may
 already have SMILES strings available for your structures.
 The ob.fp functions is used to populate fp columns.
-For example, suppose you have a table named structures, containing [molfile](http://en.wikipedia.org/wiki/Chemical_table_file)
+For example, suppose you have a table named drugbank.sdf, containing [molfile](http://en.wikipedia.org/wiki/Chemical_table_file)
  representations and structure_id for your structures.
 The following will create and populate a table of fingerprints.
 ```
-Create Table obstructures (structure_id integer References structure (structure_id) , smiles text, fp varbit);
-Insert Into obstructures (structure_id, smiles) Select structure_id, on.molfile_to_smiles(molblock) From structure;
+Create Table obstructures (structure_id Integer, smiles text, fp varbit);
+Insert Into obstructures (structure_id, smiles) Select id, ob.molfile_to_smiles(molblock) From drugbank.sdf;
 Update obstructures Set fp=ob.fp(smiles);
 ```
 
 ###Super-structure searching
-Once the rdmol and fp columns are populated in a table, super-structure (or sub-struture) searching can be efficiently done.  The fp column is used to quickly filter out structures that cannot match.  Then the rdmol column is used in the match function.  Here is an example:
+Once the smiles and fp columns are populated in a table, super-structure (or sub-struture) searching can be efficiently done.  The fp column is used to quickly filter out structures that cannot match.  Then the smiles column is used in the match function.  Here is an example:
 ```
-Select Count(*) From rdstructures Where 
- rd.contains(fp, rd.fp('c1ccccc1C(=O)NC')) And
- rd.matches(rdmol,     'c1ccccc1C(=O)NC');
+obchord=> Select Count(*) From obstructures Where 
+ ob.contains(fp, ob.fp('c1ccccc1C(=O)NC')) And
+ ob.matches(smiles,     'c1ccccc1C(=O)NC');
+ count 
+-------
+   164
+(1 row)
 ```
