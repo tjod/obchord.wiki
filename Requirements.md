@@ -8,4 +8,4 @@ There is documentation about how to do this at http://openBabel.org/.
 There may also be synatpics packages (Ubuntu/Debian) or rpm packages (Redhat/CentOS/Fedora/SuSE) to make openBabel installation easier.
 * superuser is, most likely, required to modify some postgres and python system files.
 
-The obchord extensions should work on windows or osx systems that have postgreSQL, rdkit and python installed, but this has not been tested.
+The obchord extensions should work on windows or osx systems that have postgreSQL, openBabel and python installed, but this has not been tested.
