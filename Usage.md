@@ -18,7 +18,7 @@ obchord=> With test As ( Select 'O=CCc1ccccc1C'::Text As smiles )
  O=CCc1ccccc1C | InChI=1S/C9H10O/c1-8-4-2-3-5-9(8)6-7-10/h2-5,7H,6H2,1H3 | t       |             6 | {{3,2},{8,9}}
 (1 row)
 ```
-A complete list of [ob.* functions](Functions) is available.
+A complete list of [functions](Functions) is available.
 
 ###Create smiles fingerprint columns in your structure tables
 A specific column is required in any table that is intended for use with obchord.  This is
