@@ -20,7 +20,7 @@ $ createdb obchord
 will create a database called obchord.
 
 To install the functions,
-you must also have the plpythonu language available in your installed postgres.
+you must have the plpythonu language available in your installed postgres.
 There are synaptics and rpm packages for this,
 or if you compile postgres yourself, use the --with-python option.
 You must also have administrator privileges for postgres to do this install.
