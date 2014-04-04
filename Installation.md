@@ -13,15 +13,26 @@ Then install obchord:
 $ python setup.py install
 ```
 
-Next, install the ob.* SQL functions into a new database (e.g. obchord)
-You must also have the plpythonu language available in your installed postgres.
+Next, install the ob.* SQL functions into a new or existing database (e.g. obchord)
+```
+$ createdb obchord
+```
+will create a database called obchord.
+
+To install the functions,
+you must also have the plpythonu language available in your installed postgres.
 There are synaptics and rpm packages for this,
 or if you compile postgres yourself, use the --with-python option.
+You must also have administrator privileges for postgres to do this install.
+If your username has enough postgres privilege
 ```
-$ bash makedb
+$ bash installdb obchord
 ```
-will create a database called obchord and install the ob.* SQL functions there.
-If the following works, success!
+otherwise login as a privileged postgres user or do something like this
+```
+$ sudo -u postgres bash installdb obchord
+```
+Now, test the new ob.* functions, for example
 ```
 $ psql obchord
 obchord=# select ob.cansmiles('c1ccccc1C(=O)NC');
