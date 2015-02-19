@@ -10,7 +10,7 @@ atom|integer id|serial number of atom in input format
     |float z   |Z coordinate of atom
     |integer formal_charge|formal charge of atom
     |float partial_charge|partial charge of atom
----------|----------|-----------
+<br>|<br>|<br>
 atom_map|integer a|first atom in pair of mapped atoms
         |integer b|second atom in pair of mapped atoms
 ---------|----------|----------
