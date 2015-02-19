@@ -56,11 +56,11 @@ You might instead use the `Order By molfile ` clause in the above example.
 The ob.molfile_property function returns properties stored in a molfile using the named_property composite type.  SDF files often have tags after the molblock that contain property names and values.
 For example, sdf files from pubchem have tags like these.
 
-`<PUBCHEM_COMPOUND_CID>`
-`10775329`
+    <PUBCHEM_COMPOUND_CID>
+    10775329
 
-`<PUBCHEM_IUPAC_CAS_NAME>                                                                                  `
- `lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole`
+    <PUBCHEM_IUPAC_CAS_NAME>
+    lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole
 
 If a molfile containing records like these were stored in a table pubchem, the following
 SQL would show them, and all the others.
@@ -68,6 +68,7 @@ SQL would show them, and all the others.
     With prop As (Select ob.molfile_properties(molblock) As mp
      From pubchem Where id=1001)
       Select (mp).* From prop;
+                  name              |                       value                        | tagorder
     --------------------------------+----------------------------------------------------+----------
      MOL Chiral Flag                | 1                                                  |        1
      PUBCHEM_COMPOUND_CID           | 10775329                                           |        2
