@@ -28,10 +28,10 @@ To more easily see the components, use this type of syntax;
        5 | C    |             6 | 11.3042 |  0.9958 | 0 |             0 | 0.0602968528834
      ... total 26 rows
 
-### map_set
+### atom_map
 
 The ob.map_set function maps atoms from one structure to those in another, returning a
-composite type, also called map_set.  The ob.map_set function is most often
+composite type, atom_map.  The ob.map_set function is most often
 used for identical structures stored in different formats, and therefore different atom
 orders.  This shows how the atoms in the molfile representation of ofloxacin in Chembl maps
 to the canonical smiles representation.
@@ -50,3 +50,34 @@ to the canonical smiles representation.
      ... total 26 rows
 
 You might instead use the `Order By molfile ` clause in the above example.
+
+### named_property
+
+The ob.molfile_property function returns properties stored in a molfile using the named_property composite type.  SDF files often have tags after the molblock that contain property names and values.
+For example, sdf files from pubchem have tags like these.
+
+<PUBCHEM_COMPOUND_CID>
+10775329
+
+<PUBCHEM_IUPAC_CAS_NAME>                                                                                  
+ lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole
+
+If a molfile containing records like these were stored in a table pubchem, the following
+SQL would show them, and all the others.
+
+    With prop As (Select ob.molfile_properties(molblock) As mp From pubchem Where id=1001)
+     Select (mp).* From prop;
+              name              |                                                                            value                                                                             | tagorder 
+--------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+----------
+ MOL Chiral Flag                | 1                                                                                                                                                            |        1
+ PUBCHEM_COMPOUND_CID           | 10775329                                                                                                                                                     |        2
+ PUBCHEM_COMPOUND_CANONICALIZED | 1                                                                                                                                                            |        3
+ PUBCHEM_CACTVS_COMPLEXITY      | 254                                                                                                                                                          |        4
+ PUBCHEM_CACTVS_HBOND_ACCEPTOR  | 6                                                                                                                                                            |        5
+ PUBCHEM_CACTVS_HBOND_DONOR     | 1                                                                                                                                                            |        6
+ PUBCHEM_CACTVS_ROTATABLE_BOND  | 2                                                                                                                                                            |        7
+ PUBCHEM_IUPAC_CAS_NAME         | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole                                                                                                           |       10
+
+
+
+               
