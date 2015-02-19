@@ -43,7 +43,7 @@ obchord=# select ob.cansmiles('c1ccccc1C(=O)NC');
 ```
 You can install the functions into an existing database (your-db).
 ```
-$ bash installdb your-db
+$ sudo -u postgres bash installdb _your-db_
 ```
 Now, you should be able to connect to obchord or your-db with the ob.*
 extension functions installed.
