@@ -36,7 +36,7 @@ used for identical structures stored in different formats, and therefore differe
 orders.  This shows how the atoms in the molfile representation of ofloxacin in Chembl maps
 to the canonical smiles representation.
 
-   With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1)
+    With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1)
      From compound_structures Where molregno = 146)
       Select (map_set).a As molfile, (map_set).b As smiles From map;
 
