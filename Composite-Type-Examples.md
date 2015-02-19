@@ -2,6 +2,8 @@
 
 ### atom_set
 
+The atom_set function shows various attributes of the atoms in an input structure.
+
      Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146;
 
       (1,N,7,12.0167,-0.2542,0,0,-0.321465657618)
@@ -26,6 +28,12 @@ To more easily see the components, use this type of syntax;
      ... total 26 rows
 
 ### map_set
+
+The map_set function maps atoms from one structure to those in another.  It is most often
+used for identical structures stored in different formats, and therefore different atom
+orders.  This shows how the atoms in the molfile representation of ofloxacin in Chembl maps
+to the canonical smiles representation.
+
    With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1)
      From compound_structures Where molregno = 146)
       Select (map_set).a As molfile, (map_set).b As smiles From map;
