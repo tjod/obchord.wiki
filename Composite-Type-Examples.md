@@ -11,7 +11,8 @@
 
 To more easily see the components, use this type of syntax;
 
-    chembl_15=> With atoms As (Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146) Select (atoms).* From atoms;
+    With atoms As (Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146) Select (atoms).* From atoms;
+
 
  id | name | atomic_number |    x    |    y    | z | formal_charge | partial_charge  
 ----+------+---------------+---------+---------+---+---------------+-----------------
