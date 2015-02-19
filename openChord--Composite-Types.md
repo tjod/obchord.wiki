@@ -1,4 +1,4 @@
-openChord uses several SQL composite types to contain multiple pieces of information - not easy using simple types, such as text and numeric.
+openChord uses several SQL composite types to contain multiple pieces of information - not easy using simple types, such as text and numeric.  Here are some [examples](Composite Type Examples) of how these composite types are used.
 
 Type|Components|Description
 ---------|----------|-----------
