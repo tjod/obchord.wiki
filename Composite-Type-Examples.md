@@ -49,4 +49,4 @@ to the canonical smiles representation.
            4 |      5
      ... total 26 rows
 
-You might instead use the `_**Order By molfile**_` clause in the above example.
+You might instead use the `Order By molfile ` clause in the above example.
