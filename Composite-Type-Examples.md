@@ -65,8 +65,8 @@ For example, sdf files from pubchem have tags like these.
 If a molfile containing records like these were stored in a table pubchem, the following
 SQL would show them, and all the others.
 
-    With prop As (Select ob.molfile_properties(molblock) As mp
-     From pubchem Where id=1001)
+    With prop As (Select ob.molfile_properties(molfile) As mp
+     From pubchem Where id=10775329)
       Select (mp).* From prop;
                   name              |                       value                        | tagorder
     --------------------------------+----------------------------------------------------+----------
