@@ -26,7 +26,8 @@ To more easily see the components, use this type of syntax;
      ... total 26 rows
 
 ### map_set
-    With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1) From compound_structures Where molregno = 146) Select (map_set).* From map;
+    With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1)
+     From compound_structures Where molregno = 146) Select (map_set).* From map;
 
      a  | b  
     ----+----
