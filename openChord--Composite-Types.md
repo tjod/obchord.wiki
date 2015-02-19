@@ -10,14 +10,14 @@ atom|integer id|serial number of atom in input format
     |float z   |Z coordinate of atom
     |integer formal_charge|formal charge of atom
     |float partial_charge|partial charge of atom
-    |text atom_type|type of atom, e.g. for use with molecular mechanics
 ----|----------|-----------
 atom_map|integer a|first atom in pair of mapped atoms
         |integer b|second atom in pair of mapped atoms
 ----|----------|----------
 named_property|text name|name of property
               |text value|value of property
+              |integer tagorder|to identify multiple values for same name
 ----|----------|-----------
 query|text query|the input smiles of the query
-     |bit(1024) fp|fingerprint of the smiles
+     |varbit fp|fingerprint of the smiles, currently 1024 bits
      |integer fpbits|number of bits set in the fingerprint
