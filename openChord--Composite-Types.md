@@ -13,11 +13,11 @@ atom|integer id|serial number of atom in input format
 <br>|<br>|<br>
 atom_map|integer a|first atom in pair of mapped atoms
         |integer b|second atom in pair of mapped atoms
----------|----------|----------
+<br>|<br>|<br>
 named_property|text name|name of property
               |text value|value of property
               |integer tagorder|to identify multiple values for same name
----------|----------|-----------
+<br>|<br>|<br>
 query|text query|the input smiles of the query
      |varbit fp|fingerprint of the smiles, currently 1024 bits
      |integer fpbits|number of bits set in the fingerprint
