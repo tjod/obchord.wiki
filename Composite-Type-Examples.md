@@ -24,3 +24,15 @@ To more easily see the components, use this type of syntax;
        4 | C    |             6 | 10.5833 | -0.2417 | 0 |             0 |  0.169713289757
        5 | C    |             6 | 11.3042 |  0.9958 | 0 |             0 | 0.0602968528834
      ... total 26 rows
+
+### map_set
+    With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1) From compound_structures Where molregno = 146) Select (map_set).* From map;
+
+     a  | b  
+    ----+----
+     26 |  1
+     14 |  2
+     17 |  3
+      9 |  4
+      4 |  5
+     ... total 26 rows
