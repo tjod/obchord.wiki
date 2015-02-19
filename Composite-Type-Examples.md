@@ -68,6 +68,7 @@ SQL would show them, and all the others.
     With prop As (Select ob.molfile_properties(molfile) As mp
      From pubchem Where id=10775329)
       Select (mp).* From prop;
+
                   name              |                       value                        | tagorder
     --------------------------------+----------------------------------------------------+----------
      MOL Chiral Flag                | 1                                                  |        1
@@ -85,12 +86,14 @@ SQL would show them, and all the others.
 
 The ob.query function is used to prepare a query smiles for use in superstructure matching.
 It computes the 1024-bit fingerprint and the number of bits set in that fingerprint.
-The ob.query function returns a query composite type.  It might be used like this.
+The ob.query function returns a query composite type containing the input smiles (as smiles),
+the fingerprint (as fp) and the number of bits set (as fpbits).  It might be used like this.
 
     With query As (Select ob.query('Fc1c(F)cccc1'))
       Select id, name, cansmiles From pubchem, query
       Where ob.contains(fp, (query).fp)
       And ob.matches(cansmiles, (query).smiles);
+
      id  |   name   |cansmiles                                                                        
     -----+----------+---------------------------------
       57 | 10778935 | CCOC(=O)CC(=O)c1cc(F)c(c(c1F)OC)F
