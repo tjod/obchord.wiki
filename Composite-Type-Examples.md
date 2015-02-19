@@ -67,17 +67,14 @@ SQL would show them, and all the others.
 
     With prop As (Select ob.molfile_properties(molblock) As mp From pubchem Where id=1001)
      Select (mp).* From prop;
-              name              |                                                                            value                                                                             | tagorder 
---------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+----------
- MOL Chiral Flag                | 1                                                                                                                                                            |        1
- PUBCHEM_COMPOUND_CID           | 10775329                                                                                                                                                     |        2
- PUBCHEM_COMPOUND_CANONICALIZED | 1                                                                                                                                                            |        3
- PUBCHEM_CACTVS_COMPLEXITY      | 254                                                                                                                                                          |        4
- PUBCHEM_CACTVS_HBOND_ACCEPTOR  | 6                                                                                                                                                            |        5
- PUBCHEM_CACTVS_HBOND_DONOR     | 1                                                                                                                                                            |        6
- PUBCHEM_CACTVS_ROTATABLE_BOND  | 2                                                                                                                                                            |        7
- PUBCHEM_IUPAC_CAS_NAME         | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole                                                                                                           |       10
-
-
-
-               
+    --------------------------------+----------------------------------------------------+----------
+     MOL Chiral Flag                | 1                                                  |        1
+     PUBCHEM_COMPOUND_CID           | 10775329                                           |        2
+     PUBCHEM_COMPOUND_CANONICALIZED | 1                                                  |        3
+     PUBCHEM_CACTVS_COMPLEXITY      | 254                                                |        4
+     PUBCHEM_CACTVS_HBOND_ACCEPTOR  | 6                                                  |        5
+     PUBCHEM_CACTVS_HBOND_DONOR     | 1                                                  |        6
+     PUBCHEM_CACTVS_ROTATABLE_BOND  | 2                                                  |        7
+     PUBCHEM_IUPAC_OPENEYE_NAME     | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole |        9
+     PUBCHEM_IUPAC_CAS_NAME         | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole |       10
+    ... and many more
