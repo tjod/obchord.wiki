@@ -1,8 +1,9 @@
 [openChord Composite Types](openChord Composite Types) are used to contain multiple columns of data, typically output by openChord, openBabel or rdkit functions.  The following SQL statements illustrate this.  These refer to tables in the [chembl database, available online.](https://www.ebi.ac.uk/chembl/downloads)
 
-### atom_set
+### atom
 
-The atom_set function shows various attributes of the atoms in an input structure.
+The ob.atoms function shows various attributes of the atoms in an input structure, returning
+a composite type: atom
 
      Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146;
 
@@ -29,7 +30,8 @@ To more easily see the components, use this type of syntax;
 
 ### map_set
 
-The map_set function maps atoms from one structure to those in another.  It is most often
+The ob.map_set function maps atoms from one structure to those in another, returning a
+composite type, also called map_set.  The ob.map_set function is most often
 used for identical structures stored in different formats, and therefore different atom
 orders.  This shows how the atoms in the molfile representation of ofloxacin in Chembl maps
 to the canonical smiles representation.
