@@ -1,5 +1,7 @@
 [openChord Composite Types](openChord Composite Types) are used to contain multiple columns of data, typically output by openChord, openBabel or rdkit functions.  The following SQL statements illustrate this.  These refer to tables in the [chembl database, available online.](https://www.ebi.ac.uk/chembl/downloads)
 
+### atom_set
+
      Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146;
 
       (1,N,7,12.0167,-0.2542,0,0,-0.321465657618)
@@ -11,7 +13,9 @@
 
 To more easily see the components, use this type of syntax;
 
-    With atoms As (Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146) Select (atoms).* From atoms;
+    With atoms As (Select ob.atoms(molfile, 'mol') From compound_structures Where molregno = 146)
+      Select (atoms).* From atoms;
+
       id | name | atomic_number |    x    |    y    | z | formal_charge | partial_charge  
      ----+------+---------------+---------+---------+---+---------------+-----------------
        1 | N    |             7 | 12.0167 | -0.2542 | 0 |             0 | -0.321465657618
