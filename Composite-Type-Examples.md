@@ -38,7 +38,7 @@ to the canonical smiles representation.
 
     With map As (Select ob.map_set(molfile, 'mol', canonical_smiles, 'smi', 1)
      From compound_structures Where molregno = 146)
-      Select (map_set).a As molfile, (map_set).b As smiles From map;
+      Select (map_set).a As molfile, (map_set).b As smiles From map Order By smiles;
 
      molfile | smiles 
     ---------+--------
@@ -48,3 +48,5 @@ to the canonical smiles representation.
            9 |      4
            4 |      5
      ... total 26 rows
+
+You might instead use the `_**Order By molfile**_` clause in the above example.
