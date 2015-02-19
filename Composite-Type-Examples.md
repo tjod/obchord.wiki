@@ -80,3 +80,24 @@ SQL would show them, and all the others.
      PUBCHEM_IUPAC_OPENEYE_NAME     | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole |        9
      PUBCHEM_IUPAC_CAS_NAME         | lithium 1-[1-(2H-tetrazol-5-yl)ethyl]benzotriazole |       10
     ... and many more
+
+### query
+
+The ob.query function is used to prepare a query smiles for use in superstructure matching.
+It computes the 1024-bit fingerprint and the number of bits set in that fingerprint.
+The ob.query function returns a query composite type.  It might be used like this.
+
+    With query As (Select ob.query('Fc1c(F)cccc1'))
+      Select id, name, cansmiles From pubchem, query
+      Where ob.contains(fp, (query).fp)
+      And ob.matches(cansmiles, (query).smiles);
+     id  |   name   |cansmiles                                                                        
+    -----+----------+---------------------------------
+      57 | 10778935 | CCOC(=O)CC(=O)c1cc(F)c(c(c1F)OC)F
+     262 | 10793480 | c1ccc(cc1)[Sn](c1ccccc1)c1ccccc1.OC(=O)C=Cc1c(F)c(F)c(c(c1F)F)F
+     564 | 21730779 | O=C(c1ccccc1)O[Hg]c1c(F)c(F)c(c(c1[Hg]c1ccccc1)F)F
+     566 | 21730788 | Fc1cc(F)c(c(c1F)[Pb](c1ccccc1)(c1ccccc1)c1ccccc1)F
+     567 | 21730789 | Fc1cc(F)c(c(c1F)[Sn](c1ccccc1)(c1ccccc1)c1ccccc1)F
+     568 | 21730790 | COc1c(F)c(F)c(c(c1F)F)C(=O)O[Sn](c1ccccc1)(c1ccccc1)c1ccccc1
+     569 | 21730792 | CCOc1c(F)c(F)c(c(c1F)F)[Sn](c1ccccc1)(c1ccccc1)c1ccccc1
+
