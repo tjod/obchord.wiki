@@ -85,15 +85,22 @@ defining, central table in your databases.  For alanine, that would produce two 
 
 [Tautomers](http://en.wikipedia.org/wiki/Tautomer) are chemical structures that differ only in the way the electrons (bonds) and hydrogen atoms are arranged on a common structural core.  They are sometimes distinguishable from each other (with differing chemical properties) and sometimes not, depending on, say temperature or other physical conditions.  Some common tautomers are keto-enol and lactam-lactim forms of a chemical structure.
 
-While acetone is the predominant form for CC(=O)C, this form is also possible CC(O)=C.
+> An intermediate situation is represented by ethyl acetoacetate, which at room temperature contains about 92.4 percent keto and 7.6 percent enol; at −78 °C (−108 °F), the interconversion of the two forms is slow enough for the individual substances to be isolated. The enol form is stabilized by hydrogen bonding between the hydrogen of the −OH (hydroxyl) group and the oxygen of the C=O (carbonyl) group.
+
+While acetoacetate is the predominant form keto O=C(C)CC(=O)O,
+the enol form is also possible CC(=O)C=C(O)O.
 ![](https://github.com/tjod/obchord/blob/master/images/keto-enol.png)
+
+
 
 These two forms have distinct cansmiles (and isomsmiles of course) but identical graphs, where
 graph is defined as the connectivity of atoms (nodes) without regard to bonds (edges).  If
 we also keep track of the total number of hydrogen atoms and total charge, the graph of
-tautomers is the same.
+tautomers is the same.  While this approach is not intended to enumerate possible tautomers
+of a structure, it does allow us to identify structure that are tautomers of each other.
 
-    select ob.cansmiles('CC(=O)C'), ob.cansmiles('CC(O)=C'), ob.graph('CC(=O)C'), ob.graph('CC(O)=C');
-     cansmiles | cansmiles |    graph    |    graph    
-    -----------+-----------+-------------+-------------
-     CC(=O)C   | CC(=C)O   | CC(O)C.H6+0 | CC(O)C.H6+
+  select ob.cansmiles('O=C(C)CC(=O)O'), ob.cansmiles('CC(=O)C=C(O)O'),
+             ob.graph('O=C(C)CC(=O)O'),     ob.graph('CC(=O)C=C(O)O');
+       cansmiles   |   cansmiles   |      graph       |      graph       
+    ---------------+---------------+------------------+------------------
+     CC(=O)CC(=O)O | OC(=CC(=O)C)O | CC(CC(O)O)O.H6+0 | CC(CC(O)O)O.H6+0
