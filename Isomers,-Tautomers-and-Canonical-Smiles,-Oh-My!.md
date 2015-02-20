@@ -13,5 +13,19 @@ It is a text representation using atomic symbols to represent atoms;  -,= and # 
 
 SMILES is the preferred structure representation in openChord.  Most functions expect
 the structure to be provided in that format, e.g. ob.matches, ob.avg_mw and ob.fp.
-However, structures can be inter-converted to and from any of the various [formats supported by openBabel](http://openbabel.org/docs/dev/FileFormats/Overview.html) 
-using the ob.textformat_to_textformat function, or ob.anyformat_to_anyformat for binary formats such as 
+However, structures can be inter-converted to and from any of the various
+ [formats supported by openBabel](http://openbabel.org/docs/dev/FileFormats/Overview.html) 
+using the ob.textformat_to_textformat function, or ob.anyformat_to_anyformat for binary formats.
+
+### Canonical SMILES
+A single chemical structure may be spelled in various ways using SMILES.  For example, acetone could be
+CC(=O) or O=C(C)C or C(=O)(C)C or even other spellings.  Canonical SMILES provides a defined order
+for the atoms from which a standard SMILES can be constructed.  This provides a unique name for
+a chemical structure.  However, since the algorithm defining the order varies from openBabel to rkdit to Daylight to OpenEye to many other cheminformatics libraries, there is no practical universal canonical SMILES.  Nevertheless, if one decides on one library and sticks to that, using canonical SMILES can be very helpful.  So, for example
+
+    select ob.cansmiles('O=C(C)C');
+     cansmiles 
+    -----------
+     CC(=O)C
+
+
