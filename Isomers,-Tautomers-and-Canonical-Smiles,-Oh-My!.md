@@ -44,7 +44,7 @@ For example, n-butane and isobutane.
      CCCC      | CC(C)C
 
 Stereoisomers are also distinct chemical structures, each with it's own chemical properties.
-However, the canonical atom `orderings` for both D-alanine and L-alanine are the same
+However, the canonical atom _orderings_ for both D-alanine and L-alanine are the same
 and the canonical SMILES is the same, at least in the way that ob.cansmiles sees it.
 
     select ob.cansmiles('C[C@H](N)C(O)=O D-alanine'), ob.cansmiles('C[C@@H](N)C(O)=O L-alanine');
