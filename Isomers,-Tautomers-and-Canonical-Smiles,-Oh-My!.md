@@ -114,3 +114,19 @@ know that these two structures are representing the same compound.
 
 So, it is wise to also include a graph column in at least one
 defining, central table in your databases.
+
+This is an example from a drugbank database showing 6 stereoisomers that are all tautomers of each other.
+
+    Select property.tvalue As name,isosmiles From drugbank.structure Join drugbank.property
+     Using (id) Where graph='OC1CCC2(C(C1)CCC1C2CCC2(C1CCC2O)C)C.H28+0'
+     And property.name = 'DRUGBANK_GENERIC_NAME' Order By cansmiles;
+
+              name               |                                isosmiles                                
+    -----------------------------------+-------------------------------------------------------------------------
+     Testosterone                      | O=C1CC[C@@]2(C)C(=C1)CC[C@H]1[C@@H]3CC[C@H](O)[C@@]3(C)CC[C@H]21
+     testosterone patch                | O=C1CC[C@@]2(C)C(=C1)CC[C@H]1[C@H]3CC[C@@H](O)[C@@]3(C)CC[C@@H]21
+     Delta1-dihydrotestosterone        | O=C1C=C[C@@]2(C)[C@@H](CC[C@@H]3[C@@H]2CC[C@]2(C)[C@@H](O)CC[C@@H]32)C1
+     Androstanedione                   | O=C1CC[C@@]2(C)[C@@H](CC[C@@H]3[C@@H]2CC[C@]2(C)C(=O)CC[C@@H]32)C1
+     5alpha-Androstan-3,17-Dione       | O=C1CCC2(C)C(CCC3C2CCC2(C)C(=O)CCC32)C1
+     3-Beta-Hydroxy-5-Androsten-17-One | OC1CCC2(C)C(=CCC3C2CCC2(C)C(=O)CCC32)C1
+
