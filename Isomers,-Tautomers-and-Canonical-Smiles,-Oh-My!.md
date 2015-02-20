@@ -98,8 +98,8 @@ we also keep track of the total number of hydrogen atoms and total charge, the g
 tautomers is the same.  While this approach is not intended to enumerate possible tautomers
 of a structure, it does allow us to identify structure that are tautomers of each other.
 
-  select ob.cansmiles('O=C(C)CC(=O)O'), ob.cansmiles('CC(=O)C=C(O)O'),
-             ob.graph('O=C(C)CC(=O)O'),     ob.graph('CC(=O)C=C(O)O');
-       cansmiles   |   cansmiles   |      graph       |      graph       
-    ---------------+---------------+------------------+------------------
-     CC(=O)CC(=O)O | OC(=CC(=O)C)O | CC(CC(O)O)O.H6+0 | CC(CC(O)O)O.H6+0
+    select ob.cansmiles('CCOC(=O)CC(C)=O'), ob.cansmiles('CCOC(=O)C=C(C)O'),
+               ob.graph('CCOC(=O)CC(C)=O'),     ob.graph('CCOC(=O)C=C(C)O');
+        cansmiles    |    cansmiles    |        graph        |        graph        
+    -----------------+-----------------+---------------------+---------------------
+     CCOC(=O)CC(=O)C | CCOC(=O)C=C(O)C | CCOC(CC(O)C)O.H10+0 | CCOC(CC(O)C)O.H10+0
