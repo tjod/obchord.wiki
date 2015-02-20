@@ -89,7 +89,7 @@ For ethyl acetoacetate, the predominant form is the keto CCOC(=O)CC(C)=O,
 but the enol form is also possible CCOC(=O)C=C(C)O.
 
 ![](https://github.com/tjod/obchord/blob/master/images/keto-enol.png)
-
+[Encyclopaedia Brittanica](http://www.britannica.com/EBchecked/topic/584438/tautomerism)
 > An intermediate situation is represented by ethyl acetoacetate, which at room temperature contains about 92.4 percent keto and 7.6 percent enol; at −78 °C (−108 °F), the interconversion of the two forms is slow enough for the individual substances to be isolated. The enol form is stabilized by hydrogen bonding between the hydrogen of the −OH (hydroxyl) group and the oxygen of the C=O (carbonyl) group.
 
 These two forms have distinct cansmiles (and isomsmiles of course) but identical graphs, where
