@@ -29,4 +29,7 @@ a chemical structure.  However, since the algorithm defining the order varies fr
     -----------+-----------+-----------
      CC(=O)C   | CC(=O)C   | CC(=O)C
 
+One use for canonical SMILES is to ensure that all entries for, say acetone, in your database can be
+easily related to each other.  The canonical SMILES can be safely used as a unique name for a chemical structure across all tables and schemas.  The canonical SMILES columns can be indexed for
+fast direct lookup and fast table joins.
 
