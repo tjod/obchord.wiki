@@ -69,10 +69,14 @@ canonical ordering, but only the ob.isosmiles produces SMILES with stereoisomeri
 For structures that do not have stereo-centers, the
 output from ob.cansmiles is the same as that from ob.isosmiles.
 
-It is recommended that both a cansmiles and an isosmiles column be used in at least one table in
-your databases.  For alanine, that would produce two rows, like this:
+It is recommended that both a cansmiles and an isosmiles column be used in at least one
+defining, central table in your databases.  For alanine, that would produce two rows, like this:
 
-     id  |  cansmiles  |    isosmiles     
-    -----+-------------+------------------
-     ALA | CC(C(=O)O)N | C[C@@H](C(=O)O)N
-     DAL | CC(C(=O)O)N | C[C@H](C(=O)O)
+     id  |      cansmiles      |        isosmiles         
+    -----+---------------------+--------------------------
+     ALA | CC(C(=O)O)N         | C[C@@H](C(=O)O)N
+     DAL | CC(C(=O)O)N         | C[C@H](C(=O)O)N
+     DPN | NC(C(=O)O)Cc1ccccc1 | N[C@@H](C(=O)O)Cc1ccccc1
+     PHE | NC(C(=O)O)Cc1ccccc1 | N[C@H](C(=O)O)Cc1ccccc1
+     DPR | OC(=O)C1CCCN1       | OC(=O)[C@H]1CCCN1
+     PRO | OC(=O)C1CCCN1       | OC(=O)[C@@H]1CCC
