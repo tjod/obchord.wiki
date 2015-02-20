@@ -56,10 +56,10 @@ and the canonical SMILES is the same, at least in the way that ob.cansmiles sees
 The ob.isosmiles function returns a SMILES with the atoms in canonical order, but
 with the proper stereosomeric markings (the @ and @@ symobls in SMILES).
 
-    select ob.isosmiles('C[C@H](N)C(O)=O'), ob.isosmiles('C[C@@H](N)C(O)=O');
+    select ob.isosmiles('C[C@H](N)C(O)=O D-alanine'), ob.isosmiles('C[C@@H](N)C(O)=O L-alanine');
         isosmiles     |    isosmiles    
     ------------------+-----------------
-     C[C@@H](C(=O)O)N |  C[C@H](C(=O)O)N
+     C[C@@H](C(=O)O)N | C[C@H](C(=O)O)N
 
 So, there is a bit of a semantic issue here.  The word canonical is used to mean
 a canonical ordering of atoms.  We use the term canonical SMILES, or cansmiles to
