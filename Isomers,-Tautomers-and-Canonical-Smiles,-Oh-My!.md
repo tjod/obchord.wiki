@@ -87,3 +87,13 @@ defining, central table in your databases.  For alanine, that would produce two 
 
 While acetone is the predominant form for CC(=O)C, this form is also possible CC(O)=C.
 ![](https://github.com/tjod/obchord/blob/master/images/keto-enol.png)
+
+These two forms have distinct cansmiles (and isomsmiles of course) but identical graphs, where
+graph is defined as the connectivity of atoms (nodes) without regard to bonds (edges).  If
+we also keep track of the total number of hydrogen atoms and total charge, the graph of
+tautomers is the same.
+
+    select ob.cansmiles('CC(=O)C'), ob.cansmiles('CC(O)=C'), ob.graph('CC(=O)C'), ob.graph('CC(O)=C');
+     cansmiles | cansmiles |    graph    |    graph    
+    -----------+-----------+-------------+-------------
+     CC(=O)C   | CC(=C)O   | CC(O)C.H6+0 | CC(O)C.H6+
