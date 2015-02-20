@@ -1,4 +1,4 @@
-What is a unique chemical structure?  What is a unique name?  These are important questions to consider when building a chemical database.  There are several concepts to consider to answer these questions.
+What is a unique chemical structure?  What is a unique chemical name?  These are important questions to consider when building a chemical database.  There are several concepts to consider to answer these questions.
 
 ### Valence Bond Theory
 Molecular structures are often represented using a simple form of [valence-bond theory](http://en.wikipedia.org/wiki/Valence_bond_theory),
