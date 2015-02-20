@@ -68,3 +68,10 @@ from ob.isosmiles.  Both functions produce SMILES with the atoms in the same
 canonical ordering, but only the ob.isosmiles produces SMILES with stereoisomeric markings.
 For structures that do not have stereo-centers, the
 output from ob.cansmiles is the same as that from ob.isosmiles.
+
+It is recommended that both a cansmiles and an isosmiles column be used in at least one table in
+your databases.  For alanine, that would produce two rows, like this:
+     id  |  cansmiles  |    isosmiles     
+    -----+-------------+------------------
+     ALA | CC(C(=O)O)N | C[C@@H](C(=O)O)N
+     DAL | CC(C(=O)O)N | C[C@H](C(=O)O)
