@@ -106,9 +106,10 @@ of a structure, it does allow us to identify structure that are tautomers of eac
     -----------------+-----------------+---------------------+---------------------
      CCOC(=O)CC(=O)C | CCOC(=O)C=C(O)C | CCOC(CC(O)C)O.H10+0 | CCOC(CC(O)C)O.H10+0
 
-So, for cases like these, you may indeed have specific information about differing tautomers, yet
+Depending on the needs and scope of your database,
+you may have specific information about differing tautomers, yet
 still need to identify that two compounds are tautomers of each other.  It is also possible that
-structures from one source are (erroneously?) reported as one tautomeric form, yet the same
+structures from one source are reported, possibly erroneously, as one tautomeric form, yet the same
 structure is reported by another source as another tautomeric form.  You will surely want to
 know that these two structures are representing the same compound.
 
