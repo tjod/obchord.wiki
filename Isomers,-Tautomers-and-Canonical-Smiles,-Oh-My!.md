@@ -33,3 +33,13 @@ One use for canonical SMILES is to ensure that all entries for, say acetone, in 
 easily related to each other.  The canonical SMILES can be safely used as a unique name for a chemical structure across all tables and schemas.  The canonical SMILES columns can be indexed for
 fast direct lookup and fast table joins.
 
+### Isomers
+
+Isomers are distinct chemical structures, each with it's own chemical properties and canonical SMILES.
+For example, n-butane and isobutane.
+
+    select ob.cansmiles('CCCC'), ob.cansmiles('C(C)(C)C');
+     cansmiles | cansmiles 
+    -----------+-----------
+     CCCC      | CC(C)C
+
