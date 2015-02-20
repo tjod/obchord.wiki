@@ -130,3 +130,4 @@ This is an example from a drugbank database showing 6 stereoisomers that are all
      5alpha-Androstan-3,17-Dione       | O=C1CCC2(C)C(CCC3C2CCC2(C)C(=O)CCC32)C1
      3-Beta-Hydroxy-5-Androsten-17-One | OC1CCC2(C)C(=CCC3C2CCC2(C)C(=O)CCC32)C1
 
+![](https://github.com/tjod/obchord/blob/master/images/tautomers.png)
