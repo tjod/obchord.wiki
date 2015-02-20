@@ -85,13 +85,12 @@ defining, central table in your databases.  For alanine, that would produce two 
 
 [Tautomers](http://en.wikipedia.org/wiki/Tautomer) are chemical structures that differ only in the way the electrons (bonds) and hydrogen atoms are arranged on a common structural core.  They are sometimes distinguishable from each other (with differing chemical properties) and sometimes not, depending on, say temperature or other physical conditions.  Some common tautomers are keto-enol and lactam-lactim forms of a chemical structure.
 
-> An intermediate situation is represented by ethyl acetoacetate, which at room temperature contains about 92.4 percent keto and 7.6 percent enol; at −78 °C (−108 °F), the interconversion of the two forms is slow enough for the individual substances to be isolated. The enol form is stabilized by hydrogen bonding between the hydrogen of the −OH (hydroxyl) group and the oxygen of the C=O (carbonyl) group.
-
 While acetoacetate is the predominant form keto O=C(C)CC(=O)O,
 the enol form is also possible CC(=O)C=C(O)O.
+
 ![](https://github.com/tjod/obchord/blob/master/images/keto-enol.png)
 
-
+> An intermediate situation is represented by ethyl acetoacetate, which at room temperature contains about 92.4 percent keto and 7.6 percent enol; at −78 °C (−108 °F), the interconversion of the two forms is slow enough for the individual substances to be isolated. The enol form is stabilized by hydrogen bonding between the hydrogen of the −OH (hydroxyl) group and the oxygen of the C=O (carbonyl) group.
 
 These two forms have distinct cansmiles (and isomsmiles of course) but identical graphs, where
 graph is defined as the connectivity of atoms (nodes) without regard to bonds (edges).  If
