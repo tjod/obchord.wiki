@@ -71,6 +71,7 @@ output from ob.cansmiles is the same as that from ob.isosmiles.
 
 It is recommended that both a cansmiles and an isosmiles column be used in at least one table in
 your databases.  For alanine, that would produce two rows, like this:
+
      id  |  cansmiles  |    isosmiles     
     -----+-------------+------------------
      ALA | CC(C(=O)O)N | C[C@@H](C(=O)O)N
