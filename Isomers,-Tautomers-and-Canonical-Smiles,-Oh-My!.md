@@ -80,3 +80,5 @@ defining, central table in your databases.  For alanine, that would produce two 
      PHE | NC(C(=O)O)Cc1ccccc1 | N[C@H](C(=O)O)Cc1ccccc1
      DPR | OC(=O)C1CCCN1       | OC(=O)[C@H]1CCCN1
      PRO | OC(=O)C1CCCN1       | OC(=O)[C@@H]1CCC
+
+### Tautomers
