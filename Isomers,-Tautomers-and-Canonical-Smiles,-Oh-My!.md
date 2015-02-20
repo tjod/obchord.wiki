@@ -115,7 +115,7 @@ know that these two structures are representing the same compound.
 So, it is wise to also include a graph column in at least one
 defining, central table in your databases.
 
-This is an example from a drugbank database showing 6 stereoisomers that are all tautomers of each other.
+This is an example from a [Drugbank](http://www.drugbank.ca/downloads#structures) database showing 6 stereoisomers that are all tautomers of each other.
 
     Select property.tvalue As name,isosmiles From drugbank.structure Join drugbank.property
      Using (id) Where graph='OC1CCC2(C(C1)CCC1C2CCC2(C1CCC2O)C)C.H28+0'
