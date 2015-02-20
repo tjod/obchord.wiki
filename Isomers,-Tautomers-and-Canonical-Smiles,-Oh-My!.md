@@ -33,7 +33,7 @@ One use for canonical SMILES is to ensure that all entries for, say acetone, in 
 easily related to each other.  The canonical SMILES can be safely used as a unique name for a chemical structure across all tables and schemas.  The canonical SMILES columns can be indexed for
 fast direct lookup and fast table joins.
 
-### Isomers
+### Isomers and Stereoisomers
 
 Isomers are distinct chemical structures, each with it's own chemical properties and canonical SMILES.
 For example, n-butane and isobutane.
@@ -43,3 +43,28 @@ For example, n-butane and isobutane.
     -----------+-----------
      CCCC      | CC(C)C
 
+Stereoisomers are also distinct chemical structures, each with it's own chemical properties.
+However, the canonical atom `orderings` for both D-alanine and L-alanine are the same
+and the canonical SMILES is the same, at least in the way that ob.cansmiles sees it.
+
+    select ob.cansmiles('C[C@H](N)C(O)=O D-alanine'), ob.cansmiles('C[C@@H](N)C(O)=O L-alanine');
+      cansmiles  |  cansmiles  
+    -------------+-------------
+     CC(C(=O)O)N | CC(C(=O)O)N
+
+
+The ob.isosmiles function returns a SMILES with the atoms in canonical order, but
+with the proper stereosomeric markings (the @ and @@ symobls in SMILES).
+
+    select ob.isosmiles('C[C@H](N)C(O)=O'), ob.isosmiles('C[C@@H](N)C(O)=O');
+        isosmiles     |    isosmiles    
+    ------------------+-----------------
+     C[C@@H](C(=O)O)N |  C[C@H](C(=O)O)N
+
+So, there is a bit of a semantic issue here.  The word canonical is used to mean
+a canonical ordering of atoms.  We use the term canonical SMILES, or cansmiles to
+mean the output from ob.cansmiles and the term isosmiles to mean the output
+from ob.isosmiles.  Both functions produce SMILES with the atoms in the same
+canonical ordering, but only the ob.isosmiles produces SMILES with stereoisomeric markings.
+For structures that do not have stereo-centers, the
+output from ob.cansmiles is the same as that from ob.isosmiles.
