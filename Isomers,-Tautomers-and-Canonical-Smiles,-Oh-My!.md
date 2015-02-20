@@ -82,3 +82,7 @@ defining, central table in your databases.  For alanine, that would produce two 
      PRO | OC(=O)C1CCCN1       | OC(=O)[C@@H]1CCC
 
 ### Tautomers
+
+[Tautomers](http://en.wikipedia.org/wiki/Tautomer) are chemical structures that differ only in the way the electrons (bonds) and hydrogen atoms are arranged on a common structural core.  They are sometimes distinguishable from each other (with differing chemical properties) and sometimes not, depending on, say temperature or other physical conditions.  Some common tautomers are keto-enol and lactam-lactim forms of a chemical structure.
+
+While acetone is the predominant form for CC(=O)C, this form is also possible CC(O)=C.
