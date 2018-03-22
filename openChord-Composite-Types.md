@@ -18,6 +18,6 @@ named_property|text name|name of property
  <br> |text value|value of property
  <br> |integer tagorder|to identify multiple values for same name
 <br>|<br>|<br>
-query|text query|the input smiles of the query
+query|text smiles|the input smiles of the query
   <br>   |varbit fp|fingerprint of the smiles, currently 1024 bits
   <br>   |integer fpbits|number of bits set in the fingerprint
