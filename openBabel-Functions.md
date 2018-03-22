@@ -4,8 +4,8 @@ typically reside in the ob schema and are called as in this example:
 Select ob.smiles_to_molfile('BrCOCc1ccc(F)cc1');
 ```
 
-      Function            | Returns                 | Input Arguments                                    | Description
---------------------------|-------------------------|----------------------------------------------------|------------------------------------
+Function| Returns | Input Arguments | Description
+--------------------------|-------------------------|--------------------------------|------------------------
  anyformat_to_anyformat   | bytea                   | infil bytea, infmt text, outfmt text               | return file converted from input file.  CAUTION: using incorrect format type for input text can crash server!
  anyformat_to_anyformat   | bytea                   | infil bytea, infmt text, outfmt text, outopt text  | return file converted from input file.  CAUTION: using incorrect format type for input text can crash server!
 atoms|SETOF atom| mol text, fmt text| return columns of attributes (name, x, y, z, etc.) for every atom in an input molecule
