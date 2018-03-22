@@ -21,7 +21,7 @@ obchord=> With test As ( Select 'O=CCc1ccccc1C'::Text As smiles )
 ```
 A complete list of [functions](Functions) is available.
 
-###Create smiles fingerprint columns in your structure tables
+### Create smiles fingerprint columns in your structure tables
 A specific column is required in any table that is intended for use with obchord.  This is
 simply a column of the [text](http://www.postgresql.org/docs/9.2/static/datatype-character.html) type
 and will be named smiles in these examples.  It must contain a valid [SMILES](http://www.daylight.com/smiles/)
@@ -40,7 +40,7 @@ Insert Into obstructures (structure_id, smiles) Select id, ob.molfile_to_smiles(
 Update obstructures Set fp=ob.fp(smiles);
 ```
 
-###Super-structure searching
+### Super-structure searching
 Once the smiles and fp columns are populated in a table, super-structure (or sub-struture) searching can be efficiently done.  The fp column is used to quickly filter out structures that cannot match.  Then the smiles column is used in the match function.  Here is an example:
 ```
 obchord=> Select Count(*) From obstructures Where 
