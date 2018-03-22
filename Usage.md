@@ -13,6 +13,7 @@ obchord=> With test As ( Select 'O=CCc1ccccc1C'::Text As smiles )
         ob.count_matches(smiles, 'c'),
         ob.list_matches(smiles, 'cC', 0)
  from test;
+
    cansmiles   |                          inchi                          | matches | count_matches | list_matches  
 ---------------+---------------------------------------------------------+---------+---------------+---------------
  O=CCc1ccccc1C | InChI=1S/C9H10O/c1-8-4-2-3-5-9(8)6-7-10/h2-5,7H,6H2,1H3 | t       |             6 | {{3,2},{8,9}}
