@@ -1,4 +1,4 @@
-[openChord Composite Types](openChord Composite Types) are used to contain multiple columns of data, typically output by openChord, openBabel or rdkit functions.  The following SQL statements illustrate this.  These refer to tables in the [chembl database, available online.](https://www.ebi.ac.uk/chembl/downloads)
+[openChord Composite Types](openChord-Composite-Types) are used to contain multiple columns of data, typically output by openChord, openBabel or rdkit functions.  The following SQL statements illustrate this.  These refer to tables in the [chembl database, available online.](https://www.ebi.ac.uk/chembl/downloads)
 
 ### atom
 
